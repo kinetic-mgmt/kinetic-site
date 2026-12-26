@@ -11,11 +11,11 @@ CAL = "https://calendly.com/craig-kinetic-mgmt/30min"
 CAL_MM = "https://calendly.com/craig-kinetic-mgmt/momentum-mondays"
 CAL_CLOSER = "https://calendly.com/craig-kinetic-mgmt/sales-closer-interview"
 
-NAV = [("/social-media-for-loan-officers.html", "Loan officers"),
-       ("/social-media-for-benefits-firms.html", "Benefits firms"),
-       ("/social-media-for-roofers.html", "Roofers"),
-       ("/momentum-mondays.html", "Momentum Mondays"),
-       ("/careers.html", "Careers")]
+NAV = [("social-media-for-loan-officers.html", "Loan officers"),
+       ("social-media-for-benefits-firms.html", "Benefits firms"),
+       ("social-media-for-roofers.html", "Roofers"),
+       ("momentum-mondays.html", "Momentum Mondays"),
+       ("careers.html", "Careers")]
 
 
 def head(title, desc, path, extra_ld=None):
@@ -43,10 +43,10 @@ def head(title, desc, path, extra_ld=None):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/favicon-32.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -59,7 +59,7 @@ def head(title, desc, path, extra_ld=None):
 <div class="rule"><i></i><i></i><i></i><i></i></div>
 <header>
   <div class="wrap nav">
-    <a class="mark" href="/">KINETIC</a>
+    <a class="mark" href="./">KINETIC</a>
     <nav id="nav">{"".join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</nav>
     <div style="display:flex;gap:10px;align-items:center">
       <a class="btn nav-cta" href="{CAL}" target="_blank" rel="noopener">Book a free call</a>
@@ -75,19 +75,19 @@ FOOT = f"""
   <div class="wrap">
     <div class="fgrid">
       <div style="max-width:300px">
-        <a class="mark" href="/">KINETIC</a>
+        <a class="mark" href="./">KINETIC</a>
         <p style="color:var(--mute);font-size:15px;margin:16px 0 0">Done for you social, brand and web for founder led businesses. Nationwide.</p>
       </div>
       <div>
         <p class="fhead">Who we help</p>
-        <a href="/social-media-for-loan-officers.html">Loan officers</a>
-        <a href="/social-media-for-benefits-firms.html">Benefits firms</a>
-        <a href="/social-media-for-roofers.html">Roofers</a>
+        <a href="social-media-for-loan-officers.html">Loan officers</a>
+        <a href="social-media-for-benefits-firms.html">Benefits firms</a>
+        <a href="social-media-for-roofers.html">Roofers</a>
       </div>
       <div>
         <p class="fhead">Company</p>
-        <a href="/momentum-mondays.html">Momentum Mondays</a>
-        <a href="/careers.html">Careers</a>
+        <a href="momentum-mondays.html">Momentum Mondays</a>
+        <a href="careers.html">Careers</a>
         <a href="{CAL}" target="_blank" rel="noopener">Book a free call</a>
       </div>
       <div>
@@ -151,7 +151,7 @@ def industry(path, title, desc, eyebrow, h1, lede, why_k, why_h, why_p,
   <h1>{h1}</h1>
   <p class="lede">{lede}</p>
   <div class="cta-row"><a class="btn" href="{CAL}" target="_blank" rel="noopener">Book a free call</a>
-  <a class="btn ghost" href="/">About Kinetic</a></div>
+  <a class="btn ghost" href="./">About Kinetic</a></div>
 </div>
 <section class="alt">
   <div class="wrap">
@@ -206,7 +206,7 @@ PAGES["social-media-for-loan-officers.html"] = industry(
       "Most of the growth shows up over months, not weeks. For one loan officer we work with, monthly views grew from 16,194 in May 2026 to 94,046 in October, almost six times in five months. Every business is different, and we never promise a number of clients or loans."),
      ("Do you work with loan officers outside your area?",
       "Yes. Kinetic Management works with business owners nationwide, and everything runs remotely.")],
-    '<a href="/social-media-for-benefits-firms.html">benefits and insurance firms</a> and <a href="/social-media-for-roofers.html">roofing and home services</a>')
+    '<a href="social-media-for-benefits-firms.html">benefits and insurance firms</a> and <a href="social-media-for-roofers.html">roofing and home services</a>')
 
 PAGES["social-media-for-benefits-firms.html"] = industry(
     "social-media-for-benefits-firms.html",
@@ -235,7 +235,7 @@ PAGES["social-media-for-benefits-firms.html"] = industry(
       "It helps, but it isn't required. Campaigns built on documents, invoices and real scenarios work without anyone on camera, and short advisor videos add a human face when you're ready."),
      ("Do you work with firms outside your area?",
       "Yes. Kinetic Management works with business owners nationwide, and everything runs remotely.")],
-    '<a href="/social-media-for-loan-officers.html">loan officers</a> and <a href="/social-media-for-roofers.html">roofing and home services</a>')
+    '<a href="social-media-for-loan-officers.html">loan officers</a> and <a href="social-media-for-roofers.html">roofing and home services</a>')
 
 PAGES["social-media-for-roofers.html"] = industry(
     "social-media-for-roofers.html",
@@ -263,7 +263,7 @@ PAGES["social-media-for-roofers.html"] = industry(
       "Yes. Recruiting posts that show your team and your culture are part of what we do."),
      ("Do you work with roofers outside your area?",
       "Yes. Kinetic Management works with business owners nationwide, and everything runs remotely.")],
-    '<a href="/social-media-for-loan-officers.html">loan officers</a> and <a href="/social-media-for-benefits-firms.html">benefits and insurance firms</a>')
+    '<a href="social-media-for-loan-officers.html">loan officers</a> and <a href="social-media-for-benefits-firms.html">benefits and insurance firms</a>')
 
 SCHEDULE = [("12:00", "Check in.", 'Drop one goal in the chat: "today I\'m doing ___." No talking required.'),
             ("12:10", "Sprint 1 &middot; 45 min.", "Mics off, heads down. Do the hard thing first."),
