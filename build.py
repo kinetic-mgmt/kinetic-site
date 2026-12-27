@@ -11,15 +11,35 @@ CAL = "https://calendly.com/craig-kinetic-mgmt/30min"
 CAL_MM = "https://calendly.com/craig-kinetic-mgmt/momentum-mondays"
 CAL_CLOSER = "https://calendly.com/craig-kinetic-mgmt/sales-closer-interview"
 
-NAV = [("social-media-for-loan-officers.html", "Loan officers"),
-       ("social-media-for-benefits-firms.html", "Benefits firms"),
-       ("social-media-for-roofers.html", "Roofers"),
-       ("momentum-mondays.html", "Momentum Mondays"),
-       ("careers.html", "Careers")]
+NAV = [("social-media-for-loan-officers", "Loan officers"),
+       ("social-media-for-benefits-firms", "Benefits firms"),
+       ("social-media-for-roofers", "Roofers"),
+       ("momentum-mondays", "Momentum Mondays"),
+       ("careers", "Careers")]
+
+
+# Profiles that belong to the company and to Craig. Checked live Dec 27, 2026.
+BIZ_PROFILES = [
+    "https://www.instagram.com/kinetic.management/",
+    "https://www.tiktok.com/@kinetic.management",
+    "https://www.linkedin.com/company/kinetic-mgmt/",
+    "https://www.youtube.com/@kineticmgmt",
+    "https://www.facebook.com/profile.php?id=61588948241060",
+]
+CRAIG_PROFILES = [
+    "https://www.instagram.com/the_one_mr.rogers",
+    "https://www.tiktok.com/@the_mr.rogers",
+    "https://app.qwoted.com/sources/craig-rogers",
+]
+
+
+def page_url(path):
+    """Public address of a page. Google indexed the addresses without .html, and GitHub Pages serves both."""
+    return SITE + ("/" if path == "index.html" else "/" + path.removesuffix(".html"))
 
 
 def head(title, desc, path, extra_ld=None):
-    url = SITE + ("/" if path == "index.html" else "/" + path)
+    url = page_url(path)
     ld = {
         "@context": "https://schema.org", "@type": "ProfessionalService",
         "name": "Kinetic Management", "legalName": "Kinetic Management, LLC",
@@ -28,7 +48,9 @@ def head(title, desc, path, extra_ld=None):
         "description": "Done for you social media, branding, websites, podcasts, webinars and brand "
                        "partnerships for founder led businesses nationwide.",
         "founder": {"@type": "Person", "name": "Craig Rogers",
-                    "alternateName": "Mr. Rogers", "jobTitle": "Founder"},
+                    "alternateName": "Mr. Rogers", "jobTitle": "Founder",
+                    "sameAs": CRAIG_PROFILES},
+        "sameAs": BIZ_PROFILES,
         "serviceType": ["Social Media Management", "Branding", "Web Design",
                         "Podcast Production", "Webinars", "Brand Partnerships"],
     }
@@ -80,14 +102,14 @@ FOOT = f"""
       </div>
       <div>
         <p class="fhead">Who we help</p>
-        <a href="social-media-for-loan-officers.html">Loan officers</a>
-        <a href="social-media-for-benefits-firms.html">Benefits firms</a>
-        <a href="social-media-for-roofers.html">Roofers</a>
+        <a href="social-media-for-loan-officers">Loan officers</a>
+        <a href="social-media-for-benefits-firms">Benefits firms</a>
+        <a href="social-media-for-roofers">Roofers</a>
       </div>
       <div>
         <p class="fhead">Company</p>
-        <a href="momentum-mondays.html">Momentum Mondays</a>
-        <a href="careers.html">Careers</a>
+        <a href="momentum-mondays">Momentum Mondays</a>
+        <a href="careers">Careers</a>
         <a href="{CAL}" target="_blank" rel="noopener">Book a free call</a>
       </div>
       <div>
@@ -206,7 +228,7 @@ PAGES["social-media-for-loan-officers.html"] = industry(
       "Most of the growth shows up over months, not weeks. For one loan officer we work with, monthly views grew from 16,194 in May 2026 to 94,046 in October, almost six times in five months. Every business is different, and we never promise a number of clients or loans."),
      ("Do you work with loan officers outside your area?",
       "Yes. Kinetic Management works with business owners nationwide, and everything runs remotely.")],
-    '<a href="social-media-for-benefits-firms.html">benefits and insurance firms</a> and <a href="social-media-for-roofers.html">roofing and home services</a>')
+    '<a href="social-media-for-benefits-firms">benefits and insurance firms</a> and <a href="social-media-for-roofers">roofing and home services</a>')
 
 PAGES["social-media-for-benefits-firms.html"] = industry(
     "social-media-for-benefits-firms.html",
@@ -235,7 +257,7 @@ PAGES["social-media-for-benefits-firms.html"] = industry(
       "It helps, but it isn't required. Campaigns built on documents, invoices and real scenarios work without anyone on camera, and short advisor videos add a human face when you're ready."),
      ("Do you work with firms outside your area?",
       "Yes. Kinetic Management works with business owners nationwide, and everything runs remotely.")],
-    '<a href="social-media-for-loan-officers.html">loan officers</a> and <a href="social-media-for-roofers.html">roofing and home services</a>')
+    '<a href="social-media-for-loan-officers">loan officers</a> and <a href="social-media-for-roofers">roofing and home services</a>')
 
 PAGES["social-media-for-roofers.html"] = industry(
     "social-media-for-roofers.html",
@@ -263,7 +285,7 @@ PAGES["social-media-for-roofers.html"] = industry(
       "Yes. Recruiting posts that show your team and your culture are part of what we do."),
      ("Do you work with roofers outside your area?",
       "Yes. Kinetic Management works with business owners nationwide, and everything runs remotely.")],
-    '<a href="social-media-for-loan-officers.html">loan officers</a> and <a href="social-media-for-benefits-firms.html">benefits and insurance firms</a>')
+    '<a href="social-media-for-loan-officers">loan officers</a> and <a href="social-media-for-benefits-firms">benefits and insurance firms</a>')
 
 SCHEDULE = [("12:00", "Check in.", 'Drop one goal in the chat: "today I\'m doing ___." No talking required.'),
             ("12:10", "Sprint 1 &middot; 45 min.", "Mics off, heads down. Do the hard thing first."),
@@ -357,10 +379,10 @@ def main():
         open(os.path.join(HERE, name), "w").write(html)
         print("wrote", name)
 
-    urls = ["/"] + ["/" + n for n in PAGES]
+    urls = [page_url("index.html")] + [page_url(n) for n in PAGES]
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(HERE, "sitemap.xml"), "w").write(sm)
     open(os.path.join(HERE, "robots.txt"), "w").write(
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
