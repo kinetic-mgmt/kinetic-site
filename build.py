@@ -105,6 +105,13 @@ FOOT = f"""
         <a href="social-media-for-loan-officers">Loan officers</a>
         <a href="social-media-for-benefits-firms">Benefits firms</a>
         <a href="social-media-for-roofers">Roofers</a>
+        <a href="social-media-for-podcast-hosts">Podcast hosts</a>
+      </div>
+      <div>
+        <p class="fhead">Guides</p>
+        <a href="what-should-a-loan-officer-post">What loan officers should post</a>
+        <a href="agency-vs-freelancer-vs-diy">Agency, freelancer or DIY</a>
+        <a href="loan-officer-case-study">Loan officer case study</a>
       </div>
       <div>
         <p class="fhead">Company</p>
@@ -192,7 +199,7 @@ def industry(path, title, desc, eyebrow, h1, lede, why_k, why_h, why_p,
   <div class="wrap">
     <p class="kicker">Questions</p><h2>Common questions.</h2>
     <div style="max-width:860px">{body}</div>
-    <p class="sub" style="margin:40px 0 0">We also work with {also}, plus podcasters, creators and TV personalities.</p>
+    <p class="sub" style="margin:40px 0 0">We also work with {also}, plus <a href="social-media-for-podcast-hosts">podcast hosts, creators</a> and TV personalities. Not sure you need an agency? <a href="agency-vs-freelancer-vs-diy">Compare your options</a>.</p>
   </div>
 </section>
 {band("Let's build your momentum.", "We're taking on a few new clients. Tell us where you're headed, we'll show you how to get there.")}
@@ -209,7 +216,7 @@ PAGES["social-media-for-loan-officers.html"] = industry(
     "Social media for loan officers.",
     "People pick a loan officer they feel like they already know. We build your personal brand on Instagram, TikTok, Facebook and LinkedIn, fully done for you, so the people who look you up see a real person they want to call.",
     "Why it matters", "Your clients look you up first.",
-    "Before a buyer or a realtor calls you, they check your socials. A feed of rate graphics tells them nothing. A few short videos of you explaining one thing in plain language tells them everything.",
+    "Before a buyer or a realtor calls you, they check your socials. A feed of rate graphics tells them nothing. A few short videos of you explaining one thing in plain language tells them everything. <a href=\"what-should-a-loan-officer-post\" style=\"color:var(--cyan);font-weight:700\">Twelve posts you can use</a>.",
     ("94,046", "views in one month for a loan officer we work with",
      "Up from 16,194 in May 2026, almost six times the reach in five months. Her best post was a playful, personal one, not a rate graphic. Numbers come from her monthly Kinetic reports. Client name withheld. <a href=\"loan-officer-case-study\" style=\"color:var(--cyan);font-weight:700\">Read the full story</a>"),
     [("01", "Your personal brand", "A name, a look and a line people remember, built around you and not your company's logo."),
@@ -441,6 +448,203 @@ case_body = f"""
 {band("Want people to know you before they call?", "Book a free 30 minute call. We'll look at your socials together and tell you what we'd change first.")}
 """
 PAGES[CASE_PATH] = (head(CASE_TITLE, CASE_DESC, CASE_PATH, case_ld) + case_body + FOOT).replace("</head>", CASE_CSS + "\n</head>")
+
+
+# Answer pages, approved by Craig Dec 27, 2026.
+CYAN = 'style="color:var(--cyan);font-weight:700"'
+GUIDE_CSS = """<style>
+.answer{max-width:760px}
+.answer p{margin:0;font-size:clamp(19px,2.2vw,23px);line-height:1.5;color:var(--ink)}
+.by{color:var(--dim);font-size:14.5px;margin:22px 0 0}
+.prose{max-width:760px}.prose p,.prose li{color:var(--mute);font-size:17px;margin:0 0 16px}.prose b{color:var(--ink)}
+.prose ul{padding-left:20px;margin:0}
+.ideas{max-width:860px;margin:0;padding:0;list-style:none}
+.ideas li{border-top:1px solid var(--line);padding:20px 0}
+.ideas b{display:block;font-size:18px;margin-bottom:4px}.ideas span{color:var(--mute);font-size:16px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table{border-collapse:collapse;width:100%;min-width:720px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:18px 20px;border-bottom:1px solid var(--line);font-size:15.5px}
+tr:last-child td{border-bottom:0}thead th{color:var(--cyan);font-size:16px}td{color:var(--mute)}td:first-child{color:var(--ink);font-weight:700}
+@media(max-width:860px){.scroll{overflow:visible;border:0}table{min-width:0;background:none}thead{display:none}
+tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+td{display:block;border:0;padding:0 0 12px}td:first-child{font-size:18px}td:last-child{padding-bottom:0}
+td[data-l]:before{content:attr(data-l);display:block;color:var(--cyan);font-weight:700;font-size:13.5px}}
+</style>"""
+
+
+def guide(path, title, desc, eyebrow, h1, answer, sections, qs, close):
+    body, ld = faq(qs)
+    art = {"@type": "Article", "headline": h1, "description": desc,
+           "author": {"@type": "Person", "name": "Craig Rogers", "url": SITE + "/"},
+           "publisher": {"@type": "Organization", "name": "Kinetic Management", "url": SITE + "/"},
+           "mainEntityOfPage": page_url(path)}
+    ld.pop("@context")
+    graph = {"@context": "https://schema.org", "@graph": [art, ld]}
+    out = head(title, desc, path, graph).replace("</head>", GUIDE_CSS + "\n</head>") + f"""
+<div class="wrap hero">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1>{h1}</h1>
+  <div class="answer"><p>{answer}</p></div>
+  <p class="by">By Craig Rogers, founder of Kinetic Management</p>
+</div>"""
+    for i, (k, h2, inner) in enumerate(sections):
+        out += f'\n<section{" class=\"alt\"" if i % 2 == 0 else ""}><div class="wrap"><p class="kicker">{k}</p><h2>{h2}</h2>{inner}</div></section>'
+    alt = ' class="alt"' if len(sections) % 2 == 0 else ""
+    out += f'\n<section{alt}><div class="wrap"><p class="kicker">Questions</p><h2>Common questions.</h2><div style="max-width:860px">{body}</div></div></section>'
+    return out + band(*close) + FOOT
+
+
+def ideas(items):
+    return '<ul class="ideas">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in items) + "</ul>"
+
+
+
+# 1 ------------------------------------------------------------------
+PAGES["what-should-a-loan-officer-post.html"] = guide(
+    "what-should-a-loan-officer-post.html",
+    "What Should a Loan Officer Post on Social Media? | Kinetic Management",
+    "Twelve post ideas for loan officers, a simple week to follow, what to skip, and the ad rules that catch people out.",
+    "For loan officers and mortgage lenders",
+    "What should a loan officer post on social media?",
+    "Post yourself, not your rates. Mix three things: short videos that answer one real client question, moments from your actual life, and proof that you show up in your community. Keep rates and payments out unless your compliance team has approved the exact wording.",
+    [("Post ideas", "Twelve posts you can use.",
+      ideas([
+        ("The question you got this week", "\"Somebody asked me this yesterday.\" Then answer it in 30 seconds, the way you'd say it on the phone."),
+        ("A word nobody explains", "Escrow. Points. Underwriting. Pick one per video and skip the textbook version."),
+        ("The mistake you keep seeing", "Buying a truck the week before closing is a classic. Say what happened and what to do instead, with no client details."),
+        ("What happens after you apply", "Walk through the steps in order. Most people are nervous because nobody told them what comes next."),
+        ("A myth you're tired of", "\"No, you don't need perfect credit to have a conversation.\""),
+        ("The day of a closing", "The coffee, the drive, the waiting, the keys. Ask before you show anyone's face, house or paperwork."),
+        ("Your real life", "The dog, the kids' game if you're comfortable with it, the terrible golf swing. This is what makes you a person and not an ad."),
+        ("A joke only your industry gets", "Agents and other lenders will share it, and they're the ones who send you people."),
+        ("A local business you love", "Go in, film ten seconds, tag them. They'll usually share it with their followers."),
+        ("An agent you like working with", "Say one specific thing they did well. Don't trade the shout out for referrals."),
+        ("Something you got wrong", "And what you do differently now. People trust that more than another award."),
+        ("An event you're hosting or helping", "Post before it, during it and after it. One event can easily be three posts."),
+      ])),
+     ("A simple week", "Four posts is plenty.",
+      cards([
+        ("Monday", "Answer one question", "A 30 second video of you talking. One topic."),
+        ("Wednesday", "Show your life", "A photo or a quick clip that has nothing to do with loans."),
+        ("Thursday", "Show your community", "A local spot, an agent, an event."),
+        ("Saturday", "Have some fun", "The joke, the trend, the bad golf swing."),
+      ], "g2") +
+      '<p class="sub" style="margin:34px 0 0">If four is too many, do two. Two every week beats ten in January and nothing in March. Film the talking ones back to back in one sitting and you\'re set for the month.</p>'),
+     ("What to skip", "The posts that don't do much.",
+      f"""<div class="prose"><ul>
+      <li><b>Daily rate graphics.</b> They're out of date by lunch, they look like everyone else's, and they bring in the ad rules below.</li>
+      <li><b>Company templates with your headshot dropped in.</b> People can tell.</li>
+      <li><b>Long lessons with no you in them.</b> We've watched good advice get fewer than 10 likes, comments, saves or shares. Put a story in front of the same tip.</li>
+      <li><b>\"Call me for all your mortgage needs.\"</b> Ask a question they'd want to answer instead.</li></ul>
+      <p style="margin-top:26px">For one loan officer we work with, the top Instagram post in October 2026 was a playful edited photo, not a rate. <a href="loan-officer-case-study" {CYAN}>See her numbers, including the month that flopped</a>.</p></div>"""),
+     ("The rules", "What gets loan officers in trouble.",
+      """<div class="prose"><p>A post that promotes your loans can count as an ad, even on your personal page. These are the ones to know:</p><ul>
+      <li><b>Rates.</b> If an ad states a rate, <a href="https://www.ecfr.gov/current/title-12/section-1026.24" target="_blank" rel="noopener">federal rules (Regulation Z)</a> say it has to be shown as an annual percentage rate, in those words.</li>
+      <li><b>Payments and terms.</b> Naming a payment amount, the number of payments, the length of the loan or a finance charge means you also have to include more, like the APR and the full repayment terms. A down payment can trigger it too in some cases.</li>
+      <li><b>Promises.</b> <a href="https://www.ecfr.gov/current/title-12/section-1014.3" target="_blank" rel="noopener">Regulation N</a> bars misleading people about whether they're preapproved or guaranteed, or implying you're tied to a government agency.</li>
+      <li><b>Your NMLS number.</b> States and companies have their own rules on where it goes. Ask yours, then put it in your bio at the very least.</li></ul>
+      <p style="margin-top:22px">This isn't legal advice. Your compliance team has the final word, and it's worth asking them once, up front, what they need to see before you post.</p></div>""")],
+    [("How often should a loan officer post on social media?",
+      "Two to four times a week is a good target. What matters most is that you can keep it up during a busy closing week, so pick a number you'll actually hit."),
+     ("Which platform is best for a loan officer?",
+      "Start with Instagram, because buyers and agents both look you up there, and share the same videos to Facebook and TikTok. Use LinkedIn if you want more agents, builders and business owners to know you."),
+     ("Can a loan officer post interest rates on social media?",
+      "You can, but a stated rate has to be shown as an annual percentage rate, and payment details bring in more required disclosures. Most loan officers are better off leaving rates out and getting compliance approval for the exact wording when they do include one."),
+     ("Do I have to be on camera?",
+      "It helps more than anything else you can do. Thirty seconds on your phone is enough. If you're not ready, start with photos and your own voice over a clip."),
+     ("Can someone do this for me?",
+      "Yes. Kinetic Management scripts, edits, captions and posts for loan officers nationwide. You film a few minutes on your phone and we handle the rest.")],
+    ("Want somebody else to handle this?", "Book a free 30 minute call. We'll look at your socials together and tell you what we'd post first."))
+
+# 2 ------------------------------------------------------------------
+TABLE = """<div class="scroll"><table>
+<thead><tr><th></th><th>Do it yourself</th><th>Freelancer</th><th>Agency</th></tr></thead><tbody>
+<tr><td>Best when</td><td>You're new, money is tight, or you honestly like doing it</td><td>You need one thing done well, like editing or captions</td><td>You want the whole thing planned, made and posted for you</td></tr>
+<tr><td>What it costs you</td><td>Your time, every week</td><td>Usually less than an agency, plus your time to direct it</td><td>Usually the most money and the least of your time</td></tr>
+<tr><td>Who comes up with the ideas</td><td>You</td><td>Often still you</td><td>They should. Ask to see some</td></tr>
+<tr><td>What you get</td><td>Whatever you can finish</td><td>One person's skills</td><td>Strategy, video, design and posting in one place</td></tr>
+<tr><td>What goes wrong</td><td>You get busy and it stops</td><td>They get sick, get busy or move on</td><td>You get handed to someone you never met and the posts turn generic</td></tr>
+<tr><td>What you still have to do</td><td>All of it</td><td>Direct, review, fill the gaps</td><td>Be on camera a little and approve posts</td></tr>
+</tbody></table></div>"""
+TABLE = re.sub(r"<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>",
+    r'<tr><td>\1</td><td data-l="Do it yourself">\2</td><td data-l="Freelancer">\3</td><td data-l="Agency">\4</td></tr>', TABLE)
+PAGES["agency-vs-freelancer-vs-diy.html"] = guide(
+    "agency-vs-freelancer-vs-diy.html",
+    "Social Media Agency vs Freelancer vs Doing It Yourself | Kinetic Management",
+    "An honest comparison for business owners: when to do your own social media, when to hire a freelancer, when an agency makes sense, and what to ask first.",
+    "For business owners",
+    "Agency, freelancer or do it yourself?",
+    "Do it yourself if you're just starting and you'll really post every week. Hire a freelancer if you know what you want and need one skill. Hire an agency if you want the ideas, the videos and the posting off your plate. If you're not sure, start with the smallest one you'll stick with.",
+    [("Side by side", "The honest comparison.",
+      '<p class="sub">We\'re an agency, so read this knowing that. We still don\'t think everybody needs one.</p>' + TABLE),
+     ("Which one is you", "Pick the one that sounds familiar.",
+      cards([
+        ("Do it yourself", "\"I just need to start.\"", "You're still figuring out who you sell to. Post for three months on your phone. What you learn makes any future hire better."),
+        ("Freelancer", "\"I have the ideas, I'm just slow.\"", "You know what to say and you like saying it. You need someone to edit, design or schedule."),
+        ("Agency", "\"I know it matters and it never happens.\"", "You've got steady clients, no spare hours, and a page that went quiet months ago."),
+      ])),
+     ("Before you sign", "Eight questions to ask anyone.",
+      ideas([
+        ("Who will actually do my work?", "Get a name. Then ask to meet them."),
+        ("Can I see a month of real posts for one client?", "One great post tells you very little. A normal month tells you a lot."),
+        ("Where do the ideas come from?", "If the answer is \"you send them to us,\" you're hiring a scheduler. That's fine if it's what you want."),
+        ("Do I approve posts before they go out?", "You should be able to."),
+        ("Who owns the accounts, the videos and the files?", "It should be you, in writing."),
+        ("What happened when something flopped?", "Everybody has a bad month. You want someone who'll tell you about it."),
+        ("What do I get every month that shows it's working?", "Ask for a report you can read without a dictionary."),
+        ("How do I leave?", "Know the notice period and what gets handed back to you."),
+      ])),
+     ("Walk away if", "Four red flags.",
+      """<div class="prose"><ul>
+      <li><b>They guarantee followers, leads or sales.</b> Nobody controls that.</li>
+      <li><b>They want to buy followers or likes.</b> Fake followers don't call you.</li>
+      <li><b>They need to own your accounts.</b> They need access. That's different.</li>
+      <li><b>Every client's page looks the same.</b> Yours will too.</li></ul></div>""")],
+    [("Is it better to hire a social media agency or a freelancer?",
+      "Hire a freelancer when you have the plan and need one skill, like editing. Hire an agency when you want the plan, the content and the posting handled together. The deciding question is how much directing you want to do yourself."),
+     ("When is it worth hiring a social media agency?",
+      "When you have steady clients, you know who you want more of, and posting keeps losing to everything else on your list. If you're still working out what you sell, do it yourself a little longer."),
+     ("Can a small business do its own social media?",
+      "Yes. A phone and two good posts a week is enough to start. It works for as long as you keep doing it, and stopping is the usual problem."),
+     ("How long before social media works?",
+      "Plan on months, not weeks, whoever does it. Look for more people seeing you and talking to you first. Anyone promising a number of sales is guessing."),
+     ("What does Kinetic Management do?",
+      "Kinetic Management is a done for you agency for founder led businesses nationwide. We plan, script, edit, design and post, and you stay the face of it. We'll also tell you if you're not ready for us yet.")],
+    ("Not sure which one you need?", "Book a free 30 minute call and we'll tell you straight, even if the answer is to keep doing it yourself for now."))
+
+# 3 ------------------------------------------------------------------
+p3 = industry(
+    "social-media-for-podcast-hosts.html",
+    "Social Media for Podcast Hosts and Creators | Kinetic Management",
+    "Done for you social media for podcast hosts, creators and personalities. Clips, video, covers, guest posts and steady posting on every platform. Nationwide.",
+    "For podcast hosts, creators and personalities",
+    "Social media for podcast hosts and creators.",
+    "You already made the good part. We turn each episode into clips, posts and guest shares on Instagram, TikTok, YouTube, Facebook and LinkedIn, so people who have never heard of your show find it.",
+    "Why it matters", "\"New episode, link in bio\" isn't a plan.",
+    "Someone who's never heard of you won't give you an hour. They might give you 30 seconds. If those 30 seconds are funny, honest or useful by themselves, they'll go looking for the rest.",
+    ("78%", "of Americans age 12 and up use YouTube every week",
+     "And 80% have listened to or watched a podcast at least once. If your show isn't on video, a lot of those people won't run into it. Source: <a href=\"https://podnews.net/press-release/infinite-dial-us-2026\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--cyan);font-weight:700\">The Infinite Dial 2026, Edison Research</a>."),
+    [("01", "Clips worth stopping for", "We find the moments that make sense without the rest of the episode, then cut and caption them."),
+     ("02", "Launch and episode days", "Trailers, covers and a plan for the week, so an episode doesn't come and go in one post."),
+     ("03", "Guest posts, ready to share", "Your guest gets a clip and a caption they can post in a minute, in front of their own people."),
+     ("04", "You, between episodes", "Behind the scenes, bad takes, opinions. People follow hosts, not feeds."),
+     ("05", "Brand partnerships", "We help you package the show for sponsors and make the content they're paying for."),
+     ("06", "A plain monthly report", "Which clips people watched, which ones they skipped, and what we're changing.")],
+    [("How do you promote a podcast on social media?",
+      "Pull three to five short clips from each episode, each one making sense by itself, and spread them across the week instead of posting them all on release day. Give your guest a clip to share, reply to the comments, and post about yourself between episodes."),
+     ("How long should a podcast clip be?",
+      "Start with 20 to 60 seconds. Open on the most interesting line, not the introduction, and end once the point lands. Then check where people stop watching and cut the next one tighter."),
+     ("Does my podcast need video?",
+      "You can do it without video, but it's harder. In 2026, 78% of Americans age 12 and up used YouTube every week, and TikTok and Instagram run on video. Two phones and decent light is enough to start."),
+     ("What if I'm a creator and don't have a podcast?",
+      "Same idea. We take what you already make, whether that's lives, long videos or events, and turn it into steady posts. We can also help you plan a show if you want one."),
+     ("Can you promise more downloads?",
+      "No, and be careful with anyone who does. We can make the show easier to find and tell you honestly what's working. Kinetic Management works with hosts and creators nationwide.")],
+    "x")
+old = p3[p3.index('<p class="sub" style="margin:40px 0 0">We also work with'):]
+old = old[:old.index("</p>") + 4]
+PAGES["social-media-for-podcast-hosts.html"] = p3.replace(old,
+    '<p class="sub" style="margin:40px 0 0">We also work with <a href="social-media-for-loan-officers">loan officers</a>, <a href="social-media-for-benefits-firms">benefits and insurance firms</a> and <a href="social-media-for-roofers">roofing and home services</a>. Still deciding who should run your socials? <a href="agency-vs-freelancer-vs-diy">Compare your options</a>.</p>')
 
 
 def main():
