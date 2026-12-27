@@ -211,7 +211,7 @@ PAGES["social-media-for-loan-officers.html"] = industry(
     "Why it matters", "Your clients look you up first.",
     "Before a buyer or a realtor calls you, they check your socials. A feed of rate graphics tells them nothing. A few short videos of you explaining one thing in plain language tells them everything.",
     ("94,046", "views in one month for a loan officer we work with",
-     "Up from 16,194 in May 2026, almost six times the reach in five months. Her best post was a playful, personal one, not a rate graphic. Numbers come from her monthly Kinetic reports. Client name withheld."),
+     "Up from 16,194 in May 2026, almost six times the reach in five months. Her best post was a playful, personal one, not a rate graphic. Numbers come from her monthly Kinetic reports. Client name withheld. <a href=\"loan-officer-case-study\" style=\"color:var(--cyan);font-weight:700\">Read the full story</a>"),
     [("01", "Your personal brand", "A name, a look and a line people remember, built around you and not your company's logo."),
      ("02", "Short phone video", "You film a few minutes on your phone. We script it, cut it, caption it and post it."),
      ("03", "Steady posting", "Posts go out every week on every platform, even the weeks nothing is happening."),
@@ -361,6 +361,86 @@ PAGES["careers.html"] = head(
 </section>
 {band("Think you are our closer?", "Book a 15 minute first interview and come ready to talk through your sales background and a couple of deals you are proud of closing.", CAL_CLOSER, "Apply now")}
 """ + FOOT
+
+
+# Loan officer case study. Client name withheld on purpose.
+CASE_PATH = "loan-officer-case-study.html"
+CASE_TITLE = "Loan Officer Social Media Case Study | Kinetic Management"
+CASE_DESC = ("How a loan officer went from 16,194 views in May 2026 to 94,046 in October, "
+        "what brought them in, what flopped, and where things settled after.")
+CASE_VIEWS = [("May", 15749), ("Jun", 18550), ("Jul", 33355), ("Aug", 10179),
+         ("Sep", 18366), ("Oct", 88865), ("Nov", 45577)]
+top = max(v for _, v in CASE_VIEWS)
+bars = "".join(
+    f'<div class="col" title="{m} 2026: {v:,} Instagram views"><span class="v">{v:,}</span>'
+    f'<i style="height:{v/top*230:.0f}px"></i><span class="m">{m}</span></div>' for m, v in CASE_VIEWS)
+alt = "Instagram views by month in 2026. " + ", ".join(f"{m} {v:,}" for m, v in CASE_VIEWS) + "."
+case_ld = {"@context": "https://schema.org", "@type": "Article",
+      "headline": "A loan officer with a personal brand", "description": CASE_DESC,
+      "author": {"@type": "Person", "name": "Craig Rogers"},
+      "publisher": {"@type": "Organization", "name": "Kinetic Management", "url": SITE + "/"},
+      "mainEntityOfPage": SITE + "/" + CASE_PATH.removesuffix(".html")}
+CASE_CSS = """<style>
+.bars{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--line);margin-top:30px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;padding-bottom:0}
+.col i{display:block;width:100%;max-width:64px;background:var(--cyan);border-radius:4px 4px 0 0}
+.col .v{font-size:14px;font-weight:700;margin-bottom:8px}
+.col .m{position:absolute;top:100%;margin-top:10px;color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:14.5px;margin:52px 0 0;max-width:760px}
+.prose{max-width:760px}.prose p{color:var(--mute);font-size:17px;margin:0 0 18px}.prose b{color:var(--ink)}
+@media(max-width:860px){.bars{gap:5px}.col .v{font-size:10.5px}.col .m{font-size:12px}}
+</style>"""
+
+case_body = f"""
+<div class="wrap hero">
+  <p class="eyebrow">Case study: a loan officer</p>
+  <h1>People hire a person, not a rate sheet.</h1>
+  <p class="lede">A loan officer came to us good at her job and too busy to post. From May to October 2026, her monthly views grew almost six times over. Here is what worked, what flopped, and what happened next.</p>
+  <div class="stats">
+    <div class="stat"><b>94,046</b><span>views in October 2026 on Instagram and TikTok, up from 16,194 in May</span></div>
+    <div class="stat"><b>116</b><span>comments and replies in October, up from 54 in June</span></div>
+    <div class="stat"><b>2,302</b><span>Instagram followers on December 26, up from 1,618 in May</span></div>
+  </div>
+</div>
+<section class="alt"><div class="wrap">
+  <p class="kicker">Where she started</p><h2>She knew she should be posting.</h2>
+  <div class="prose"><p>Between closings and clients, it just wasn't happening every week. And when she did post, mostly the people who already followed her saw it.</p>
+  <p>That's a real problem in lending. Before a buyer or a realtor calls, they look you up. She needed them to find a person they already liked.</p></div>
+</div></section>
+<section><div class="wrap">
+  <p class="kicker">What we did</p><h2>We put her in front, not the rates.</h2>
+  {cards([
+    ("01", "A brand that is hers", "A name, a look and a tagline people remember, built around her and not a company logo."),
+    ("02", "Short videos, plain words", "One money or home buying topic at a time, explained the way she would say it across a table."),
+    ("03", "Her actual life", "Her pets, her friends, her team, a football dance. The stuff that makes someone feel like they know her."),
+    ("04", "Her charity events", "We promoted the community events she hosts. In July, one event video on TikTok was shared 125 times."),
+    ("05", "The everyday work", "We plan, edit, write the captions and schedule it all, so it still goes out in a busy closing week."),
+    ("06", "A report in plain English", "Every month she hears what worked, what didn't, and what we're changing next."),
+  ])}
+</div></section>
+<section class="alt"><div class="wrap">
+  <p class="kicker">The numbers</p><h2>It was not a straight line.</h2>
+  <p class="sub" style="margin-bottom:0">Instagram views by month, 2026.</p>
+  <div class="bars" role="img" aria-label="{alt}">{bars}</div>
+  <p class="note">August dropped. October was the breakout. November came back down to about half of that, and it was still almost three times May. It was also her best month for new followers, with 243.</p>
+</div></section>
+<section><div class="wrap">
+  <p class="kicker">What we learned</p><h2>The fun posts did the heavy lifting.</h2>
+  <div class="grid g2">
+    <div class="card"><div class="num">What worked</div><h3>Playful and personal</h3><p>Her top Instagram post in October was an edited photo, and the caption let everyone in on the joke. It got 11,072 views, about one in eight of her Instagram views that month. The other seven came from everything else she posted.</p></div>
+    <div class="card"><div class="num">What didn't</div><h3>Straight education</h3><p>Many of the teaching posts got fewer than 10 likes, comments, saves or shares. The advice was good. It needed her in it. So now a tip gets a personal hook and a question people want to answer.</p></div>
+  </div>
+</div></section>
+<section class="alt"><div class="wrap">
+  <p class="kicker">What we won't claim</p><h2>Views are not closings.</h2>
+  <div class="prose"><p>These numbers show that more people saw her, talked to her and followed her. They don't show how many loans came from it, so we're not going to guess.</p>
+  <p>In December we started asking new callers what brought them her way. When we have a real answer, we'll add it here.</p>
+  <p style="font-size:14.5px;margin-top:34px">Numbers come from her monthly Kinetic reports and her Instagram and TikTok analytics. May 2026 is the first month we reported on. Client name withheld. Every business is different, and we never promise a number of clients, loans or sales.</p>
+  <p style="margin-top:26px"><a href="social-media-for-loan-officers" style="color:var(--cyan);font-weight:700">See how we work with loan officers</a></p></div>
+</div></section>
+{band("Want people to know you before they call?", "Book a free 30 minute call. We'll look at your socials together and tell you what we'd change first.")}
+"""
+PAGES[CASE_PATH] = (head(CASE_TITLE, CASE_DESC, CASE_PATH, case_ld) + case_body + FOOT).replace("</head>", CASE_CSS + "\n</head>")
 
 
 def main():
