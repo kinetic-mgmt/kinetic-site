@@ -303,19 +303,19 @@ _mm_ld = {"@context": "https://schema.org", "@type": "Event", "name": "Momentum 
           "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
           "eventStatus": "https://schema.org/EventScheduled",
           "startDate": "2027-01-04T13:00:00-05:00", "endDate": "2027-01-04T15:00:00-05:00",
-          "description": "A free weekly coworking room for founders, freelancers and social media managers. "
+          "description": "A free weekly coworking room for business owners, freelancers and creators. "
                          "Mondays, 1:00 to 3:00 PM ET on Google Meet, starting January 4, 2027. The first 10 minutes is a quick lesson on social media or websites.",
           "organizer": {"@type": "Organization", "name": "Kinetic Management", "url": SITE + "/"},
           "location": {"@type": "VirtualLocation", "url": CAL_MM},
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": CAL_MM}}
 PAGES["momentum-mondays.html"] = head(
-    "Momentum Mondays | Free Weekly Coworking for Founders | Kinetic Management",
-    "A free weekly coworking and accountability room for founders, freelancers and social media managers. Mondays, 1 to 3 PM ET on Google Meet.",
+    "Momentum Mondays | Free Weekly Coworking for Business Owners | Kinetic Management",
+    "A free weekly coworking and accountability room for business owners, freelancers and creators. Mondays, 1 to 3 PM ET on Google Meet.",
     "momentum-mondays.html", _mm_ld) + f"""
 <div class="wrap hero">
   <p class="eyebrow">Free &middot; Mondays, 1 to 3 PM ET &middot; Starts January 4 &middot; Only 25 seats</p>
   <h1>Momentum Mondays.</h1>
-  <p class="lede">A free weekly coworking room for founders, freelancers, and social media managers. Cameras optional, mics muted, no pressure to talk. Learn one quick thing about your socials or your website, name your goal, and get the hard stuff done alongside people who get it.</p>
+  <p class="lede">A free weekly coworking room for anybody who runs their own business: loan officers, contractors, shop owners, freelancers, creators. If nobody's checking whether you did it, it's for you. Cameras optional, mics muted, no pressure to talk. Learn one quick thing about your socials or your website, name your goal, and get the hard stuff done alongside people who get it.</p>
   <div class="cta-row"><a class="btn" href="{CAL_MM}" target="_blank" rel="noopener">Save your spot</a></div>
   <div class="stats">
     <div class="stat"><b>100% free</b><span>No cost, no pitch, no catch.</span></div>
