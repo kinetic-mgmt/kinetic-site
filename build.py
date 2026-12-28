@@ -313,7 +313,7 @@ PAGES["momentum-mondays.html"] = head(
     "A free weekly coworking and accountability room for founders, freelancers and social media managers. Mondays, 1 to 3 PM ET on Google Meet.",
     "momentum-mondays.html", _mm_ld) + f"""
 <div class="wrap hero">
-  <p class="eyebrow">Free &middot; Mondays, 1 to 3 PM ET &middot; Starts January 4</p>
+  <p class="eyebrow">Free &middot; Mondays, 1 to 3 PM ET &middot; Starts January 4 &middot; Only 25 seats</p>
   <h1>Momentum Mondays.</h1>
   <p class="lede">A free weekly coworking room for founders, freelancers, and social media managers. Cameras optional, mics muted, no pressure to talk. Learn one quick thing about your socials or your website, name your goal, and get the hard stuff done alongside people who get it.</p>
   <div class="cta-row"><a class="btn" href="{CAL_MM}" target="_blank" rel="noopener">Save your spot</a></div>
@@ -331,7 +331,7 @@ PAGES["momentum-mondays.html"] = head(
     {cards([(t, h, p) for t, h, p in SCHEDULE], "g3")}
   </div>
 </section>
-{band("Grab this week's seat.", "Pick a Monday and you'll get the Google Meet link, a calendar invite, and a reminder automatically, so all you have to do is show up.", CAL_MM, "Save your spot")}
+{band("Grab one of the 25 seats.", "There are only 25 each week. Pick a Monday and you'll get the Google Meet link, a calendar invite, and a reminder automatically, so all you have to do is show up.", CAL_MM, "Save your spot")}
 """ + FOOT
 
 PAGES["careers.html"] = head(
