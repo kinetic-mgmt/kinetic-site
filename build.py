@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://kinetic-mgmt.com"
 CAL = "https://calendly.com/craig-kinetic-mgmt/30min"
 CAL_MM = "https://calendly.com/craig-kinetic-mgmt/momentum-mondays"
+CAL_AUDIT = "https://calendly.com/craig-kinetic-mgmt/free-social-media-audit"
 CAL_CLOSER = "https://calendly.com/craig-kinetic-mgmt/sales-closer-interview"
 
 NAV = [("social-media-for-loan-officers", "Loan officers"),
@@ -115,6 +116,7 @@ FOOT = f"""
       </div>
       <div>
         <p class="fhead">Company</p>
+        <a href="free-social-media-audit">Free social media audit</a>
         <a href="momentum-mondays">Momentum Mondays</a>
         <a href="careers">Careers</a>
         <a href="{CAL}" target="_blank" rel="noopener">Book a free call</a>
@@ -646,6 +648,17 @@ old = p3[p3.index('<p class="sub" style="margin:40px 0 0">We also work with'):]
 old = old[:old.index("</p>") + 4]
 PAGES["social-media-for-podcast-hosts.html"] = p3.replace(old,
     '<p class="sub" style="margin:40px 0 0">We also work with <a href="social-media-for-loan-officers">loan officers</a>, <a href="social-media-for-benefits-firms">benefits and insurance firms</a> and <a href="social-media-for-roofers">roofing and home services</a>. Still deciding who should run your socials? <a href="agency-vs-freelancer-vs-diy">Compare your options</a>.</p>')
+
+
+# Free social media audit. Approved by Craig Dec 31, 2026.
+_q, _ld = faq([("Is the audit really free?","Yes. You keep it, and there's no obligation to work with Kinetic Management. If you'd like help after the call, we can talk about it."),("What do I need to bring?","Nothing. Put your Instagram handle or website in the notes when you book, and Craig will look at it before the call."),("Who is it for?","Business owners and professionals whose name is part of the business: loan officers, advisors, realtors, roofers, creators, podcast hosts and other owner led companies, anywhere in the country."),("What happens after the call?","You leave with three things to fix first. You can do them yourself, hand them to someone on your team, or ask us to do them.")])
+_btn = f'<a class="btn" href="{CAL_AUDIT}" target="_blank" rel="noopener">Pick a time</a>'
+_s = head("Free Social Media Audit for Business Owners | Kinetic Management","Craig Rogers looks at your social media and shows you three things to fix first. A free 30 minute call for business owners, nationwide.","free-social-media-audit.html",_ld)
+_s += f'''<div class="wrap hero"><p class="eyebrow">Free for business owners</p><h1>I'll look at your social media and tell you what to fix.</h1><p class="lede">Pick a time and send me your Instagram handle. I'll go through your page before we talk, then show you the three things I'd change first. It takes 30 minutes, and you keep the list.</p><div class="cta-row">{_btn}</div></div>
+<section class="alt"><div class="wrap"><p class="kicker">How it works</p><h2>Three steps.</h2>{cards([("01","Pick a time","Choose a time and tell me where to find you online. That's the whole form."),("02","I look first","I read your page the way a new customer would, before we get on the call."),("03","You get three fixes","We go through what's working and what I'd change first, in plain English.")])}</div></section>
+<section><div class="wrap"><p class="kicker">Questions</p><h2>Before you book.</h2><div style="max-width:860px">{_q}</div></div></section>'''
+_s += band("Let's look at it together.","Bring your page the way it is. You don't need to clean it up first.", CAL_AUDIT, "Pick a time")+FOOT
+PAGES["free-social-media-audit.html"] = _s
 
 
 def main():
